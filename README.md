@@ -58,3 +58,23 @@ python3 app.py \
 
 - `examples/sbi_sample.csv`
 - `examples/gmo_sample.csv`
+
+## SBI証券で保有株一覧CSVをダウンロードする手順
+
+### 日本株（円建）
+
+1. SBI証券にログイン
+2. `口座管理` を開く
+3. `口座（円建）` → `保有証券` を開く
+4. 画面の `CSVダウンロード` を押す
+
+### 米国株（参考）
+
+- 残高確認: `外国株式サイト > 口座管理 > 口座情報 > 口座サマリー`
+- 取引履歴CSV: `口座管理 > 取引履歴 > 約定履歴 > CSVダウンロード`
+
+参考リンク:
+
+- https://search.sbisec.co.jp/v2/popwin/help/manage_03_01.html
+- https://faq.sbisec.co.jp/answer/5ee9c598144d40001145dcc5/
+- https://search.sbisec.co.jp/v2/popwin/help/foreign/account_06.html
