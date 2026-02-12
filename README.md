@@ -78,3 +78,35 @@ python3 app.py \
 - https://search.sbisec.co.jp/v2/popwin/help/manage_03_01.html
 - https://faq.sbisec.co.jp/answer/5ee9c598144d40001145dcc5/
 - https://search.sbisec.co.jp/v2/popwin/help/foreign/account_06.html
+
+## GMOクリック証券でデータを取得する手順
+
+以下は **2026年2月12日** 時点で確認した内容です。
+
+### 保有株一覧の確認（日本株）
+
+1. GMOクリック証券にログイン
+2. `株式` を開く
+3. `保有株一覧` を開く
+
+### CSVで取得できる項目（公式FAQ）
+
+- 取引履歴CSV（株式）:
+  - PC会員ページ: `マイページ > 精算表 > 取引履歴CSV`
+  - スマホ: `ホーム > 精算表・報告書 > 精算表 > 取引履歴`
+
+### 保有残高の確認（CSV以外）
+
+- `マイページ > 電子書類閲覧 > 取引残高報告書`（スマホは `ホーム > 精算表・報告書 > 報告書`）
+
+### 補足
+
+- 公式マニュアル/FAQ上では、`保有株一覧` 画面そのもののCSVダウンロード導線は明示されていません。
+- そのため、現時点では `取引履歴CSV` と `取引残高報告書` を代替データとして使う運用が現実的です。
+
+参考リンク:
+
+- https://www.click-sec.com/corp/kouza/entry/under_age/trading.html
+- https://manual.click-sec.com/click_kabu_app-screen-holdinghistory/
+- https://faq.click-sec.com/faq/show/1380
+- https://faq.click-sec.com/faq/show/1377
