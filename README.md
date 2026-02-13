@@ -14,16 +14,20 @@ SBI証券とGMOクリック証券の保有銘柄CSVを統合し、日本株/米�
 
 ```bash
 python3 app.py \
-  --sbi examples/sbi_sample.csv \
+  --sbijp examples/sbi_sample.csv \
   --gmo examples/gmo_sample.csv \
   --usd-jpy 150
 ```
+
+`--sbijp` / `--sbius` / `--gmo` は複数回指定できます
+（例: `--sbius sbi_international.txt --sbijp sbi_domestic.csv`）。
+※ `--sbi` は廃止しました。
 
 JSONでほしい場合:
 
 ```bash
 python3 app.py \
-  --sbi examples/sbi_sample.csv \
+  --sbijp examples/sbi_sample.csv \
   --gmo examples/gmo_sample.csv \
   --json
 ```
@@ -32,10 +36,32 @@ python3 app.py \
 
 ```bash
 python3 app.py \
-  --sbi examples/sbi_sample.csv \
+  --sbijp examples/sbi_sample.csv \
   --gmo examples/gmo_sample.csv \
   --output report.md
 ```
+
+GMOクリック証券の保有株一覧を画面コピーしたテキスト（`.txt`）も、`--gmo` にそのまま渡せます:
+
+```bash
+python3 app.py \
+  --sbijp examples/sbi_sample.csv \
+  --gmo examples/gmo_paste_sample.txt
+```
+
+SBI証券の米国株「口座サマリー」を画面コピーしたテキスト（`.txt`）は、`--sbius` に渡せます:
+
+```bash
+python3 app.py \
+  --sbius examples/sbi_us_paste_sample.txt \
+  --gmo examples/gmo_paste_sample.txt
+```
+
+対応している貼り付け形式:
+
+- 1銘柄あたり `銘柄名 -> コード -> 保有数量(株) -> 平均取得単価(円) -> 取得金額(円) -> 現在値(円)` を含む並び
+- `前日比` / `評価額` / `評価損益` / `口座` / `最終取得日` / `貸株設定` はあっても無視して取り込み
+- SBI米国株は `銘柄名 -> ティッカー 市場 -> 保有数量 -> 取得単価(or 参考単価) -> 現在値` を含む並びを取り込み
 
 ## CSV列名の例
 
@@ -58,6 +84,8 @@ python3 app.py \
 
 - `examples/sbi_sample.csv`
 - `examples/gmo_sample.csv`
+- `examples/gmo_paste_sample.txt`
+- `examples/sbi_us_paste_sample.txt`
 
 ## SBI証券で保有株一覧CSVをダウンロードする手順
 
@@ -103,6 +131,7 @@ python3 app.py \
 
 - 公式マニュアル/FAQ上では、`保有株一覧` 画面そのもののCSVダウンロード導線は明示されていません。
 - そのため、現時点では `取引履歴CSV` と `取引残高報告書` を代替データとして使う運用が現実的です。
+- 本アプリでは、`保有株一覧` 画面をコピーして保存したテキスト（`.txt`）の取り込みにも対応しています。
 
 参考リンク:
 
